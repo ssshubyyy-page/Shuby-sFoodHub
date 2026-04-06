@@ -1,7 +1,3 @@
-// ===================== MENU DATA =====================
-// 💡 TO ADD YOUR OWN IMAGES:
-// Replace the "img" value with your filename, e.g. "cheeseburger1.jpg"
-// Make sure your image files are in the SAME FOLDER as index.html
 const menuData = {
 burgers: {
 title: "🍔 Cheeseburgers",
@@ -13,28 +9,28 @@ name: "Classic Cheeseburger",
 desc: "Beef patty, cheddar, lettuce, tomato & special sauce",
 price: 99,
 sizes: ["Single", "Double"],
-img: "cheeseburger.jpg" // 👈 Replace with your image
+img: "cheeseburger.jpg"
 },
 {
 name: "Crispy Chicken Burger",
 desc: "Crispy fried chicken, tomato, pickles & cabbage slaw",
 price: 119,
 sizes: ["Regular", "Large"],
-img: "chicken.jpg" // 👈 Replace with your image
+img: "chicken.jpg" 
 },
 {
 name: "Bacon Cheese Burger",
 desc: "Beef patty, smoky bacon, BBQ sauce & onion rings",
 price: 139,
 sizes: ["Single", "Double"],
-img: "baconcheese.jpg" // 👈 Replace with your image
+img: "baconcheese.jpg" 
 },
 {
 name: "Spicy Beef Burger",
 desc: "Beef patty, spicy mayo, Swiss cheese & garlic aioli",
 price: 129,
 sizes: ["Single", "Double"],
-img: "spicy.jpg" // 👈 Replace with your image
+img: "spicy.jpg" 
 }
 ]
 },
@@ -48,28 +44,28 @@ name: "Original Salted",
 desc: "Classic golden fries with a perfect sea salt finish",
 price: 49,
 sizes: ["Small", "Medium", "Large"],
-img: "original.jpg" // 👈 Replace with your image
+img: "original.jpg" 
 },
 {
 name: "Cheese Overload",
 desc: "Crispy fries drenched in warm nacho cheese sauce",
 price: 69,
 sizes: ["Medium", "Large"],
-img: "cheese.jpg" // 👈 Replace with your image
+img: "cheese.jpg"
 },
 {
 name: "BBQ Smoky Fries",
 desc: "Seasoned with smoky BBQ dust and a hint of paprika",
 price: 65,
 sizes: ["Small", "Medium", "Large"],
-img: "bbq.jpg" // 👈 Replace with your image
+img: "bbq.jpg" 
 },
 {
 name: "Sour Cream",
 desc: "Tossed in garlic butter and topped with parmesan shavings",
 price: 75,
 sizes: ["Medium", "Large"],
-img: "sourcream.jpg" // 👈 Replace with your image
+img: "sourcream.jpg" 
 }
 ]
 },
@@ -83,28 +79,28 @@ name: "Coca-Cola Classic",
 desc: "The original ice-cold classic Coke you know and love",
 price: 39,
 sizes: ["Small", "Medium", "Large"],
-img: "coke.jpg" // 👈 Replace with your image
+img: "coke.jpg" 
 },
 {
 name: "Coke Zero",
 desc: "Same great Coke taste with zero sugar — guilt free!",
 price: 39,
 sizes: ["Small", "Medium", "Large"],
-img: "cokezero.jpg" // 👈 Replace with your image
+img: "cokezero.jpg" 
 },
 {
 name: "Sprite Lemon-Lime",
 desc: "Crisp, bubbly lemon-lime refreshment in every sip",
 price: 39,
 sizes: ["Small", "Medium", "Large"],
-img: "sprite.jpg" // 👈 Replace with your image
+img: "sprite.jpg" 
 },
 {
 name: "Iced Tea",
 desc: "Chilled peach-flavored iced tea, perfectly sweetened",
 price: 45,
 sizes: ["Medium", "Large"],
-img: "Icetea.jpg" // 👈 Replace with your image
+img: "Icetea.jpg" 
 }
 ]
 },
@@ -118,37 +114,37 @@ name: "Chicken McNuggets",
 desc: "Golden, crispy nuggets with your choice of dipping sauce",
 price: 89,
 sizes: ["6 pcs", "9 pcs", "12 pcs"],
-img: "nuggets.jpg" // 👈 Replace with your image
+img: "nuggets.jpg" 
 },
 {
 name: "Apple Pie",
 desc: "Warm, flaky pastry filled with cinnamon apple goodness",
 price: 45,
 sizes: ["1 pc", "2 pcs"],
-img: "applepie.jpg" // 👈 Replace with your image
+img: "applepie.jpg" 
 },
 {
 name: "Creamy Coleslaw",
 desc: "Freshly shredded cabbage in a creamy tangy dressing",
 price: 35,
 sizes: ["Regular", "Large"],
-img: "CC.jpg" // 👈 Replace with your image
+img: "CC.jpg" 
 },
 {
 name: "Onion Rings",
 desc: "Crispy beer-battered onion rings — perfectly seasoned",
 price: 59,
 sizes: ["Regular", "Large"],
-img: "onionring.jpg" // 👈 Replace with your image
+img: "onionring.jpg" 
 }
 ]
 }
 };
-// ===================== STATE =====================
+
 let cart = [];
 let currentCategory = null;
 let selectedSizes = {};
-// ===================== MODAL =====================
+
 function openModal(category) {
 currentCategory = category;
 selectedSizes = {};
@@ -194,7 +190,7 @@ const card = btn.closest('.item-card');
 card.querySelectorAll('.size-btn').forEach(b => b.classList.remove('selected'));
 btn.classList.add('selected');
 }
-// ===================== CART =====================
+
 function addToCart(itemIndex) {
 const data = menuData[currentCategory];
 const item = data.items[itemIndex];
@@ -243,13 +239,13 @@ document.body.style.overflow = document.getElementById('cartOverlay').classList.
 function closeCartOutside(e) {
 if (e.target === document.getElementById('cartOverlay')) toggleCart();
 }
-// ===================== TOAST =====================
+
 function showToast() {
 const toast = document.getElementById('toast');
 toast.classList.add('show');
 setTimeout(() => toast.classList.remove('show'), 2200);
 }
-// ===================== ORDER SUCCESS =====================
+
 function placeOrder() {
 if (cart.length === 0) {
 alert('Please add items to your order first!');

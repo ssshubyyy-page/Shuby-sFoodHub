@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Food Hub | Ultimate Combos</title>
+    <link rel="stylesheet" href="FoodOrder.css">
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+        <div class="logo">Food<span>Hub</span></div>
+        <nav>
+            <ul>
+                <li><a href="#">Home</a></li>
+                <li><a href="#">Combos</a></li>
+                <li><a href="#">Menu</a></li>
+                <li><a href="#">Offers</a></li>
+            </ul>
+        </nav>
+        <div class="nav-right">
+            <span class="cart-icon" onclick="toggleCart()">🛒 <span id="cart-count">0</span></span>
+            <button class="btn-submit" onclick="toggleCart()">View Order</button>
+        </div>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>The Ultimate Combo <br> for Your Big Cravings</h1>
+            <p>Juicy burgers, crispy fries, and ice-cold coke delivered fast.</p>
+            <div class="search-bar">
+                <input type="text" placeholder="Find your favorite combo..." id="searchInput" oninput="filterCards()">
+                <select onchange="filterCards()" id="filterSelect">
+                    <option>All Deals</option>
+                    <option>Family Size</option>
+                    <option>Solo Meals</option>
+                </select>
+                <button class="search-btn">Search</button>
+            </div>
+        </div>
+        <div class="hero-image">
+            <img src="https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5?auto=format&fit=crop&q=80&w=800" alt="Burger Fries Coke Combo">
+        </div>
+    </section>
+
+    <!-- CATEGORY SECTION -->
+    <section class="category-section">
+        <h2>Combos By Category</h2>
+        <p class="subtitle">Pick your favorite pairing and save more today.</p>
+
+        <div class="category-grid">
+            <div class="card yellow" onclick="openModal('burgers')">
+                <div class="card-icon">🍔</div>
+                <h3>Cheeseburgers</h3>
+                <img src="cheeseburger1.jpg" alt="Cheeseburgers" onerror="this.style.display='none'">
+                <span class="card-cta">Tap to Choose →</span>
+            </div>
+            <div class="card blue" onclick="openModal('fries')">
+                <div class="card-icon">🍟</div>
+                <h3>Crispy Fries</h3>
+                <img src="fries1.jpg" alt="Crispy Fries" onerror="this.style.display='none'">
+                <span class="card-cta">Tap to Choose →</span>
+            </div>
+            <div class="card pink" onclick="openModal('coke')">
+                <div class="card-icon">🥤</div>
+                <h3>Ice Cold Coke</h3>
+                <img src="coke1.jpg" alt="Ice Cold Coke" onerror="this.style.display='none'">
+                <span class="card-cta">Tap to Choose →</span>
+            </div>
+            <div class="card green" onclick="openModal('sides')">
+                <div class="card-icon">🍗</div>
+                <h3>Sides & More</h3>
+                <img src="sides1.jpg" alt="Sides and More" onerror="this.style.display='none'">
+                <span class="card-cta">Tap to Choose →</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== MODAL ===================== -->
+    <div class="modal-overlay" id="modalOverlay" onclick="closeModalOutside(event)">
+        <div class="modal" id="modal">
+            <button class="modal-close" onclick="closeModal()">✕</button>
+            <h2 class="modal-title" id="modalTitle">Choose Your Item</h2>
+            <p class="modal-subtitle" id="modalSubtitle">Select one to add to your order</p>
+
+            <div class="modal-grid" id="modalGrid">
+                <!-- Items injected by JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================== CART SIDEBAR ===================== -->
+    <div class="cart-overlay" id="cartOverlay" onclick="closeCartOutside(event)">
+        <div class="cart" id="cart">
+            <div class="cart-header">
+                <h2>🛒 Your Order</h2>
+                <button onclick="toggleCart()">✕</button>
+            </div>
+            <div class="cart-items" id="cartItems">
+                <p class="empty-cart">Your order is empty.<br>Start picking your favorites!</p>
+            </div>
+            <div class="cart-footer">
+                <div class="cart-total">
+                    <span>Total</span>
+                    <span id="cartTotal">₱0.00</span>
+                </div>
+                <button class="btn-order" onclick="placeOrder()">Place Order 🎉</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================== SUCCESS TOAST ===================== -->
+    <div class="toast" id="toast">✅ Added to your order!</div>
+
+    <!-- ===================== ORDER SUCCESS OVERLAY ===================== -->
+    <div class="order-success" id="orderSuccess">
+        <div class="success-box">
+            <div class="success-icon">🎉</div>
+            <h2>Order Placed!</h2>
+            <p>Your food is being prepared. Thank you!</p>
+            <button onclick="closeSuccess()">Back to Menu</button>
+        </div>
+    </div>
+
+    <script src="FoodOrder.js"></script>
+</body>
+</html>
